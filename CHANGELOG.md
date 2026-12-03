@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- `jk job mkdir [-p]` creates Jenkins folders, with missing parents.
+- `jk job copy <source> <target>` copies a job across folders and leaves the copy buildable.
+- `jk api <path>` makes raw authenticated requests for endpoints without a dedicated command.
 
 ## [0.0.48] - 2026-11-30
 ### Fixed

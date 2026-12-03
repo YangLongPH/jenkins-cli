@@ -315,6 +315,12 @@ jk job create auth-relay \
 jk job config platform/services/auth-relay > auth-relay.config.xml
 jk job create auth-relay-copy --folder platform/services --file auth-relay.config.xml
 
+# Create folders (-p creates missing parents, like mkdir -p)
+jk job mkdir -p platform/services/dev
+
+# Copy a job (any type, across folders); the copy keeps the source's enabled state
+jk job copy platform/services/auth-relay platform/services/dev/auth-relay
+
 # Fetch raw config.xml (stdout is always XML)
 jk job config platform/services/auth-relay > auth-relay.config.xml
 
@@ -327,6 +333,16 @@ jk job configure platform/services/auth-relay --script-path services/auth-relay/
 
 # Trigger a multibranch rescan
 jk job scan platform/services/auth-relay
+```
+
+Any endpoint without a dedicated command is reachable through `jk api`, which
+reuses the active context's credentials and CSRF crumb (like `gh api`):
+
+```bash
+jk api /whoAmI/api/json
+jk api '/job/platform/api/json?tree=jobs[name]'
+jk api -X POST /job/platform/job/old-job/doDelete
+jk api /job/platform/createItem -F name=svc --input svc.config.xml
 ```
 
 ## Test reports
