@@ -15,7 +15,7 @@ func TestBuildRequestFieldsAndXMLBody(t *testing.T) {
 	req, err := buildRequest(cmd, apiOptions{Input: "-", Fields: []string{"name=svc", "mode=copy"}})
 	require.NoError(t, err)
 	require.Equal(t, map[string]string{"name": "svc", "mode": "copy"}, req.query)
-	require.Equal(t, "application/xml", req.headers["Content-Type"])
+	require.Equal(t, "application/xml; charset=utf-8", req.headers["Content-Type"])
 	require.Equal(t, "  <project/>", string(req.body))
 }
 

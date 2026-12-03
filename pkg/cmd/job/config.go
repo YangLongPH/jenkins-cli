@@ -261,7 +261,7 @@ func updateJobConfigXML(ctx context.Context, client *jenkins.Client, jobPath, co
 		client.NewRequest().
 			SetContext(ctx).
 			SetHeader("Accept", "application/xml").
-			SetHeader("Content-Type", "application/xml").
+			SetHeader("Content-Type", "application/xml; charset=utf-8").
 			SetBody(configXML),
 		http.MethodPost,
 		path,

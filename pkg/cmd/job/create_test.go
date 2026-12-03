@@ -216,7 +216,7 @@ func TestCreateJobFromConfigXMLPostsToFolderCreateItem(t *testing.T) {
 	require.Equal(t, http.MethodPost, got.Method)
 	require.Equal(t, "/job/platform/job/release/createItem", got.URL.Path)
 	require.Equal(t, "amit-release", got.URL.Query().Get("name"))
-	require.Equal(t, "application/xml", got.Header.Get("Content-Type"))
+	require.Equal(t, "application/xml; charset=utf-8", got.Header.Get("Content-Type"))
 	require.Equal(t, "c", got.Header.Get("Jenkins-Crumb"))
 	require.Equal(t, configXML, string(gotBody))
 }

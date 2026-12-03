@@ -32,7 +32,7 @@ func NewCmdAPI(f *cmdutil.Factory) *cobra.Command {
 			"Like `gh api`: the path is relative to the controller URL, CSRF crumbs\n" +
 			"are added automatically, and the method defaults to GET, or POST when\n" +
 			"--input or --field is given. --field values are sent as query parameters.\n" +
-			"A body from --input is sent as application/xml when it starts with '<',\n" +
+			"A body from --input is sent as application/xml (UTF-8) when it starts with '<',\n" +
 			"otherwise as application/json; override with --header.\n\n" +
 			"Use it for endpoints jk has no dedicated command for.",
 		Example: "  jk api /whoAmI/api/json\n" +
@@ -128,7 +128,7 @@ func buildRequest(cmd *cobra.Command, opts apiOptions) (*apiRequest, error) {
 		}
 		req.body = data
 		if strings.HasPrefix(strings.TrimSpace(string(data)), "<") {
-			req.headers["Content-Type"] = "application/xml"
+			req.headers["Content-Type"] = "application/xml; charset=utf-8"
 		} else {
 			req.headers["Content-Type"] = "application/json"
 		}
