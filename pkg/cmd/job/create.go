@@ -229,7 +229,7 @@ func createMultibranchBitbucketJob(ctx context.Context, client *jenkins.Client, 
 		client.NewRequest().
 			SetContext(ctx).
 			SetHeader("Accept", "application/xml").
-			SetHeader("Content-Type", "application/xml").
+			SetHeader("Content-Type", "application/xml; charset=utf-8").
 			SetBody(updatedConfig),
 		http.MethodPost,
 		configPath,
@@ -294,7 +294,7 @@ func createJobFromConfigXML(ctx context.Context, client *jenkins.Client, folder,
 	resp, err := client.DoRaw(
 		client.NewRequest().
 			SetContext(ctx).
-			SetHeader("Content-Type", "application/xml").
+			SetHeader("Content-Type", "application/xml; charset=utf-8").
 			SetQueryParam("name", name).
 			SetBody(configXML),
 		http.MethodPost,
