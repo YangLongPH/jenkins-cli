@@ -249,7 +249,7 @@ func buildCommandSections(cmd *cobra.Command) []commandSection {
 	defs := []sectionDef{
 		{Title: "CORE COMMANDS", Names: []string{"auth", "context", "search", "run", "job"}},
 		{Title: "BUILD & RELEASE COMMANDS", Names: []string{"artifact", "log", "test", "queue"}},
-		{Title: "JENKINS ADMIN COMMANDS", Names: []string{"node", "plugin", "cred"}},
+		{Title: "JENKINS ADMIN COMMANDS", Names: []string{"node", "plugin", "cred", "api"}},
 	}
 
 	var sections []commandSection

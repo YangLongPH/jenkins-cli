@@ -33,6 +33,8 @@ func NewCmdJob(f *cmdutil.Factory) *cobra.Command {
 		newJobCreateCmd(f),
 		newJobConfigCmd(f),
 		newJobConfigureCmd(f),
+		newJobMkdirCmd(f),
+		newJobCopyCmd(f),
 		newJobScanCmd(f),
 	)
 

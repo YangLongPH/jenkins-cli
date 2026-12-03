@@ -147,7 +147,7 @@ Key workflows the CLI must make trivial:
 | `auth`         | `jk auth login`, `jk auth status`, `jk auth logout`             | Stores contexts securely. |
 | `context`      | `jk context ls`, `jk context use`, `jk context rm`              | Config stored under `os.UserConfigDir()/jk/config.yaml` (`~/.config/jk` on Linux/XDG, `~/Library/Application Support/jk` on macOS, `%AppData%\jk` on Windows). |
 | `search`       | `jk search --job-glob '*ada*'`, `jk search --folder tools`      | Top-level alias for cross-job discovery (`run search`). |
-| `job`          | `jk job ls`, `jk job view`, `jk job create`, `jk job config`, `jk job configure`, `jk job scan` | `create` builds a Bitbucket-backed Multibranch Pipeline from flags, or any job type from a full `config.xml` via `--file`/`--stdin`; `config` emits raw XML; `configure` supports `--file`, `--stdin`, or `--script-path`; `scan` is multibranch-only. |
+| `job`          | `jk job ls`, `jk job view`, `jk job create`, `jk job config`, `jk job configure`, `jk job mkdir`, `jk job copy`, `jk job scan` | `create` builds a Bitbucket-backed Multibranch Pipeline from flags, or any job type from a full `config.xml` via `--file`/`--stdin`; `config` emits raw XML; `configure` supports `--file`, `--stdin`, or `--script-path`; `scan` is multibranch-only. |
 | `run`          | `jk run start`, `jk run ls`, `jk run search`, `jk run params`, `jk run view`, `jk run watch`, `jk run steps`, `jk run cancel`, `jk run rerun` | `run restart-from` *(planned)*. |
 | `log`          | `jk log`, `jk log --follow`                                     | Snapshot default; `--follow` streams like `gh run view --log`. |
 | `artifact`     | `jk artifact ls`, `jk artifact download`                        | Glob filtering via `--pattern`. |
@@ -155,6 +155,7 @@ Key workflows the CLI must make trivial:
 | `cred`         | `jk cred ls`, `jk cred create-secret`, `jk cred rm`  | Additional types added iteratively; falls back to core APIs when plugin absent. |
 | `node`         | `jk node ls`, `jk node cordon`, `jk node uncordon`, `jk node rm` | Cordon optionally sets offline message. |
 | `queue`        | `jk queue ls`, `jk queue cancel`                                | `jk queue ls --watch` (SSE) *(planned)*. |
+| `api`          | `jk api <path>` | Raw authenticated request with crumb handling; `-X`, `-F key=value` (query), `-H`, `--input`. Prints the response body; exits non-zero on HTTP >= 400. |
 | `plugin`       | `jk plugin ls`, `jk plugin install`, `jk plugin enable`, `jk plugin disable` | `install` prompts for confirmation unless `--yes`. |
 | `casc` *(planned)* | `jk casc apply`, `jk casc export`, `jk casc reload`         | Requires admin rights. |
 | `events` *(planned)* | `jk events stream`, `jk events tail`                       | Fallback to polling with refresh interval when SSE missing. |
@@ -197,6 +198,8 @@ lookup failures are errors rather than silently selecting a library checkout.
 - `jk job create <name>` supports `--folder`, `--description`, `--repo-owner`, `--repository`, `--script-path`, `--credentials`, `--bitbucket-url`, `--branch-strategy`, `--discover-origin-prs`, and `--discover-fork-prs`. With `--file <config.xml>` or `--stdin` it creates a job of any type (Pipeline, Freestyle, Multibranch, Folder) from that config in one `createItem` request; the multibranch flags are refused alongside it.
 - `jk job config <jobPath>` emits raw `config.xml` to stdout and does not currently support JSON or YAML output.
 - `jk job configure <jobPath>` supports raw replacement via `--file` or `--stdin`, and targeted Jenkinsfile path updates via `--script-path`.
+- `jk job mkdir <folderPath>` creates a CloudBees folder; `-p/--parents` creates missing ancestors and treats an existing folder as success.
+- `jk job copy <source> <target>` posts `createItem?mode=copy` into the target's parent folder, then disables and re-enables the copy (only disables it when the source is disabled) to release Jenkins' hold-off-build-until-save flag.
 - `jk job scan <jobPath>` has no command-specific flags; it validates that the target is a Multibranch Pipeline job before posting `/build?delay=0`.
 
 #### 9.2.3 Optional Pipeline stage and step inspection

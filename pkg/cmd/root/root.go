@@ -6,6 +6,7 @@ import (
 	"github.com/spf13/cobra"
 
 	"github.com/avivsinai/jenkins-cli/internal/build"
+	apicmd "github.com/avivsinai/jenkins-cli/pkg/cmd/api"
 	"github.com/avivsinai/jenkins-cli/pkg/cmd/artifact"
 	"github.com/avivsinai/jenkins-cli/pkg/cmd/auth"
 	"github.com/avivsinai/jenkins-cli/pkg/cmd/context"
@@ -67,6 +68,7 @@ Quick start:
 	}
 
 	root.AddCommand(
+		apicmd.NewCmdAPI(f),
 		auth.NewCmdAuth(f),
 		contextcmd.NewCmdContext(f),
 		job.NewCmdJob(f),
